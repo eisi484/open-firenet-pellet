@@ -3,13 +3,23 @@
 ## Unreleased
 
 ### New
-- Wired Ethernet support for the Waveshare ESP32-S3-ETH (W5500), with a translated Connection selector, save/cancel controls and hardware confirmations. Ethernet mode hides Wi-Fi settings and opens a recovery hotspot after 20 seconds without an address. Saving Wi-Fi credentials through the API or installer switches back to Wi-Fi. The MQTT status "waiting for Wi-Fi" is now "waiting for network".
 - Modular extension system (`firenet::Extension`) with pin collision prevention (`firenet::PinRegistry`), shared I2C bus (`firenet::I2CBus`), and generic `/api/extensions` endpoint.
 - Optional pellet hopper level measurement using a VL53L0X Time-of-Flight distance sensor over I2C. Disabled by default in NVS (`enabled: false`), with configurable SDA and SCL pins, tank height, minimum distance, tank capacity in kg, and low pellet threshold percentage.
 - Non-blocking I2C measurements with moving average filtering and failsafe auto-disable behavior.
 - REST API endpoint `/api/pellet` and `/api/extensions`, state telemetry in `/api/state` (`extensions` and backwards-compatible `pellet` object).
 - MQTT telemetry topics and Home Assistant auto-discovery.
 - Web UI: live pellet tank gauge card on the Stove page and configuration in the Bridge tab.
+
+## v5.2.0 (2026-11-26)
+
+### New
+- Wired Ethernet on the Waveshare ESP32-S3-ETH board. In Bridge > Network, the Connection setting chooses between Wi-Fi and Ethernet, with "Save & Reboot" and a double confirmation, as it is only meant for that board. In Ethernet mode the Wi-Fi settings are hidden; if the cable gets no address within 20 seconds, the Open-Firenet-Setup hotspot opens so you can switch back. Saving a Wi-Fi network from the page or the installer switches back to Wi-Fi. By @blegat. (#154)
+
+### Changes
+- MQTT: the status "waiting for Wi-Fi" is now "waiting for network". By @blegat. (#154)
+
+### Fixes
+- Bridges with PSRAM and a screen (seen on the LilyGO T-Dongle-S3 Plus): with the screen on, the board ran about 15 °C hotter than with it off, and one watchdog restart was seen. The screen picture now stays in the chip's own memory and is sent to the screen only when it changes. By @openfirenet.
 
 ## v5.1.0 (2026-11-15)
 
